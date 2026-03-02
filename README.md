@@ -5,52 +5,11 @@
 ----------------------------------------------------------------
 
 # File Systems: Overview
+this project implements reading and navigating a FAT-12 formatted filesystem.
 
-This assignment will give you some experience reading and navigating
-a FAT-12 formatted filesystem.  This filesystem is still commonly
-used in embedded systems with small storage requirement, and more
-importantly will be more straight-forward for you to implement than
-one of the tree-based filesystem structures.
+Some code was provided by Andrew Hamilton-Wright, University of Guelph as a part of CIS3110 Course Assignment.
 
-I recommend you work on understanding and "dumping" the FAT data
-and root directory before progressing on to the organization of the
-data within the file blocks.
-
-# Reading/Navigating FAT Filesystems
-
-Your company, Smart-Aware is in the business of making identity
-cards containing various amounts of secure information (biometrics,
-etc).
-
-Last month your company bought and took over a much smaller company,
-NimbleSoft, which makes a popular smartcard/keycard containing a
-little over a Mb of info.
-
-Unfortunately, most of the programming staff of NimbleSoft left
-right after the takeover.  Your boss wants you to write something
-up to access the data on these cards.
-
-NimbleSoft seems to have almost no documentation, but one of the
-managers who remain is sure that the cards use 12-bit FAT, however
-with all files in the "root" directory
-(*i.e.*; there are no sub-directories).
-
-Most of the code you can find is hand-written in assembler, and
-will only run on a different architecture than the one Smart-Aware
-uses.  There is the beginning of a re-implementation in C, but some
-critical portions of the code are missing.
-
-Your boss wants to you complete this C code to read the data files
-from the NimbleSoft devices.  This code must conform to a standard
-API (Application Programmers Interface) specified by Smart-Aware.
-
-# Tasks
-
-Some code is provided to get you started.  This is in the directory
-
-	/home/courses/cis3110/assignments/CIS3110-W25-A4-code
-
-Your task is to work in the file `fat12fs.c` and complete the missing
+Task is to work in the file `fat12fs.c` and complete the missing
 functions in the file.  These functions are:
 
 * `fat12fsDumpFat()`
@@ -59,9 +18,6 @@ functions in the file.  These functions are:
 * `fat12fsLoadDataBlock()`
 * `fat12fsVerifyEOF()`
 * `fat12fsReadData()`
-
-
-# Things to Keep in Mind
 
 ## FAT "version" is pointer size
 
@@ -182,28 +138,4 @@ To print the same file as ASCII bytes and hexadecimal `short`s, use
 this:
 
 	od -t cx smallfiles.fd0 | more
-
-
-# Submission Requirements
-The assignment should be handed in as a single `tar(1)` file,
-through CourseLink.
-
-Be sure that:
-
-* *your name* is in a comment at the beginning of the program
-* you have included a functional `makefile`
-* your submission contains a brief discussion describing your program design
-	in a file entitled `README.md` or `README.txt`
-
-**Be absolutely sure** that your code compiles and runs on
-`linux.socs.uoguelph.ca` using `make(1)`.  It is your responsibility
-to ensure that your code works properly.
-
-As before, there are several system dependencies that will differ
-having to do with header files and the usage of some of the low
-level semaphore primitives that will mean that if you develop your
-code elsewhere and hand that in without checking it is unlikely to
-compile and run properly on our grading platform.  Whatever you
-hand in is what we will grade, so do make sure that you are handing
-in working code.
 
